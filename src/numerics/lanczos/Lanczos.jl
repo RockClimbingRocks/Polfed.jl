@@ -26,7 +26,7 @@ include("FactorizationReport.jl")
 include("LanczosResult.jl")
 include("lanczos_algorithm.jl")
 include("lanczos_method.jl")
-include("lanczos.jl")
+include("lanczos_solve.jl")
 
 export lanczos, lanczos_extrema
 export EigTarget, EndSpec, NumEigs, ToValue, Window, Lowest, Highest, BothEnds
