@@ -20,7 +20,6 @@ include("optimization/Optimization.jl")  # value-grouped row kernels        (mod
 
 # ── POLFED algorithm ─────────────────────────────────────────────────────────
 using Printf                                                  # Report section formatting
-using PrettyTables                                            # Report detail tables
 using LinearAlgebra: BLAS                                     # BLAS-thread gating in clenshaw_apply
 if MKL_jll.is_available()       # MKL has no aarch64 build (GPU nodes): SparseArrays' own mul! serves there
     using MKLSparse                                           # MKL sparse matrix multiplication (CPU) for row-native path
@@ -31,6 +30,7 @@ using .Common: should_log, polfed_log, with_verbosity,        # gated POLFED log
                bisection, integrate_chebyshev_weighted,       # Transform bounds/order resolution
                validate_no_leakage_in_interval_numerically,   # Filter leakage validation
                Formatter, fmt, bold, cyan, blue, green, red, yellow,  # Report coloring
+               print_table,                                   # Report detail tables
                StageTimer, @stage, @stages,                   # named stage timing (pipelines + Lanczos)
                stage_names, total_wall, total_cpu
 using .Numerics.Clenshaw: ClenshawExpansion, build_clenshaw_kernels, # Transform filter evaluation

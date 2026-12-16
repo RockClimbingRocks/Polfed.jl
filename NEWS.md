@@ -1,5 +1,10 @@
 # Polfed.jl release notes
 
+## v1.0.1
+
+- PrettyTables is no longer a dependency; the report tables are printed by Polfed itself.
+  Projects that hold PrettyTables at version 2 can now upgrade from v0.1.
+
 ## v1.0.0
 
 A rewrite of the package, developed as `UniPolfed.jl` and merged back under the

@@ -30,7 +30,7 @@ and the code. This helps make the method and the software visible, reusable,
 and easier to maintain for the community. Citation details are collected on the
 [citation page](https://rockclimbingrocks.github.io/Polfed.jl/citation/).
 
-Version of the code: `v1.0.0`
+Version of the code: `v1.0.1`
 
 ## What Is POLFED?
 

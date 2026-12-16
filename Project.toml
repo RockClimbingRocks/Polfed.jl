@@ -1,6 +1,6 @@
 name = "Polfed"
 uuid = "467b4f57-cce5-4b05-af51-83574939c5b4"
-version = "1.0.0"
+version = "1.0.1"
 authors = ["RockClimbingRocks <rok123.pintar2@gmail.com> and contributors"]
 
 [deps]
@@ -8,7 +8,6 @@ LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 MKL = "33e6dc65-8f57-5167-99aa-e5a354878fb2"
 MKLSparse = "0c723cd3-b8cd-5d40-b370-ba682dde9aae"
 MKL_jll = "856f044c-d86e-5d09-b602-aeab76dc8ba7"
-PrettyTables = "08abe8d2-0d0c-5749-adfa-8a2ac140af0d"
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 SIMD = "fdea26ae-647d-5447-a871-4b548cad5224"
@@ -27,7 +26,6 @@ LinearAlgebra = "1.10"
 MKL = "0.9.1"
 MKLSparse = "3.0.0"
 MKL_jll = "2025.2.0"
-PrettyTables = "3"
 Printf = "1.10"
 Random = "1.10"
 SIMD = "3.7.2"

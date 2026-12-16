@@ -20,6 +20,7 @@ const _old_logger = _quiet ? global_logger(SimpleLogger(stderr, Logging.Error)) 
     @testset "Infrastructure" begin
         @testset "Common" begin
             include("common/Formatter_tests.jl")
+            include("common/print_table_tests.jl")
             include("common/logging_tests.jl")
             include("common/stage_timer_tests.jl")
             @testset "Utils" begin

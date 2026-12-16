@@ -180,7 +180,7 @@ zero, and worth telling apart when reading where the cost went.
 # Notes
 Pre-formatted here rather than at the sink so that both sinks — the `FactorizationReport`
 display and the POLFED `Report`'s copy — draw identical cells, and so that the `-` sentinels
-survive (no `ft_printf` formatter can render "unmeasured").
+survive.
 """
 function convergence_table_rows(report::FactorizationReport)
     n = report.numofchecks
@@ -281,18 +281,7 @@ function display_factorization_report(report::FactorizationReport, use_colors::B
 
     if show_convergence_details
         println("- Convergence check was performed $(report.numofchecks) times, here is the table of results:")
-        kwargs = (; column_labels = CONVERGENCE_TABLE_HEADER,
-                  table_format = TextTableFormat(borders = text_table_borders__unicode_rounded),
-                  # whole table, never cropped to the display (PrettyTables 2 did not crop)
-                  fit_table_in_display_horizontally = false,
-                  fit_table_in_display_vertically = false)
-        if use_colors
-            # Matches the POLFED report's copy of this same table.
-            pretty_table(stdout, convergence_table_rows(report); kwargs...,
-                         style = TextTableStyle(first_line_column_label = crayon"white bold"))
-        else
-            pretty_table(stdout, convergence_table_rows(report); kwargs...)
-        end
+        print_table(stdout, f, CONVERGENCE_TABLE_HEADER, convergence_table_rows(report))
     end
 end
 

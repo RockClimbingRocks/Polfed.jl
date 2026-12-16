@@ -101,7 +101,7 @@ end
 # ── Convergence (aggregate over runs, + optional per-run table) ────────────────
 
 """Print the "Convergence" section aggregated across all runs; with `details=true`, append a
-per-run [`PrettyTables`](@ref) table (every patched POLFED run in full)."""
+per-run [`print_table`](@ref) table (every patched POLFED run in full)."""
 function render_patched_convergence(io::IO, f::Formatter, r::PatchedReport; details::Bool=false)
     np = length(r.patches)
     _section_header(io, f, "Convergence (across $np runs)")
@@ -137,17 +137,7 @@ function render_patched_convergence(io::IO, f::Formatter, r::PatchedReport; deta
                           @sprintf("%.1e", p.factorization.eigenresidual),
                           string(p.factorization.itersneeded), string(p.retries)]
         end
-        kwargs = (; column_labels = ["#", "kind", "filter", "K", "conv/req", "eigen res", "iters", "retries"],
-                  table_format = TextTableFormat(borders = text_table_borders__unicode_rounded),
-                  # whole table, never cropped to the display (PrettyTables 2 did not crop)
-                  fit_table_in_display_horizontally = false,
-                  fit_table_in_display_vertically = false)
-        if f.color
-            pretty_table(io, data; kwargs...,
-                         style = TextTableStyle(first_line_column_label = crayon"white bold"))
-        else
-            pretty_table(io, data; kwargs...)
-        end
+        print_table(io, f, ["#", "kind", "filter", "K", "conv/req", "eigen res", "iters", "retries"], data)
     end
     return nothing
 end

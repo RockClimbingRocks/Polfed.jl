@@ -1,7 +1,7 @@
 "Lanczos and block-Lanczos eigensolvers for Hermitian/symmetric operators (extremal, both-ends, and shift-targeted)."
 module Lanczos
 
-using LinearAlgebra, Printf, PrettyTables, Random
+using LinearAlgebra, Printf, Random
 
 # Backend GPU-dispatch helpers + processing-unit types live at the Polfed top level.
 import ...is_gpu_array, ...is_gpu_sparse_matrix, ...to_host, ...on_device_of
@@ -9,7 +9,7 @@ import ...gpu_matrix, ...gpu_vector, ...gpu_randn
 import ...gpu_synchronize, ...gpu_reclaim, ...gpu_allowscalar
 import ...CPU, ...GPU, ...ProcessingUnit
 
-import ...Common: Formatter, fmt, bold, cyan, blue, green, red, yellow
+import ...Common: Formatter, fmt, bold, cyan, blue, green, red, yellow, print_table
 import ...Common: StageTimer, @stage, @stages, stage_names, total_wall, total_cpu
 import ...Common: POLFED_SILENT_LEVEL, POLFED_WARN_LEVEL, POLFED_INFO_LEVEL, POLFED_DEBUG_LEVEL,
                   POLFED_DEEP_DEBUG_LEVEL

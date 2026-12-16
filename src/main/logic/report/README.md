@@ -66,7 +66,7 @@ The renderers read both straight off the IO sink; `display_report` accepts them 
 | property               | default            | effect                                            |
 |------------------------|--------------------|---------------------------------------------------|
 | `:color`               | auto (TTY → `true`)| ANSI colors; automatically **off** when redirected to a file |
-| `:convergence_details` | `false`            | append the per-check convergence-history table (`PrettyTables`) |
+| `:convergence_details` | `false`            | append the per-check convergence-history table (`print_table`) |
 
 ```julia
 display(result)                          # colored on a TTY, plain in a file — automatically

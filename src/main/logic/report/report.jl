@@ -125,7 +125,7 @@ end
 
 Print the "Convergence" section: requested/converged counts, how many eigenpairs passed the
 residual (`tol`) and eigen (`eigentol`) gates, the worst residual of each, and Krylov usage.
-With `details=true`, append the per-check convergence-history table (via `PrettyTables`).
+With `details=true`, append the per-check convergence-history table (via [`print_table`](@ref)).
 
 Three counts, not one, because they answer different questions: the Ritz count is how many
 pairs the Krylov space resolved, the eigen count how many of those are certified eigenpairs of
@@ -188,19 +188,7 @@ function render_convergence(io::IO, f::Formatter, fr::FactorizationReport; detai
 
     if details && fr.numofchecks > 0
         println(io, "- Convergence check ran ", cyan(f, string(fr.numofchecks)), " times:")
-        # Bold (not blue) header: blue is the section-title color here, and reusing it made the
-        # table read as a new section rather than as detail hanging off the Convergence one.
-        kwargs = (; column_labels = CONVERGENCE_TABLE_HEADER,
-                  table_format = TextTableFormat(borders = text_table_borders__unicode_rounded),
-                  # whole table, never cropped to the display (PrettyTables 2 did not crop)
-                  fit_table_in_display_horizontally = false,
-                  fit_table_in_display_vertically = false)
-        if f.color
-            pretty_table(io, convergence_table_rows(fr); kwargs...,
-                         style = TextTableStyle(first_line_column_label = crayon"white bold"))
-        else
-            pretty_table(io, convergence_table_rows(fr); kwargs...)
-        end
+        print_table(io, f, CONVERGENCE_TABLE_HEADER, convergence_table_rows(fr))
     end
     return nothing
 end
